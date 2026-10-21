@@ -54,8 +54,15 @@ class Conv(HTMLParser):
         if self.skip:
             if tag not in VOID: self.skip += 1
             return
+        if tag == 'button' and a.get('data-hook') == 'gallery-expand':
+            self.stack.append(tag); return
         if tag in ('button', 'svg', 'script', 'style'):
             self.skip = 1; return
+        if tag == 'img' and 'button' in self.stack and '/media/' in (a.get('src') or ''):
+            uri = a['src'].split('/media/')[1].split('/')[0]
+            src = fetch_img(uri, float(a['width']), float(a['height']))
+            self.out.append(f'<img src="{src}" alt="" width="{a.get("width", "")}" height="{a.get("height", "")}" loading="lazy" />')
+            return
         if tag == 'wow-image':
             info = json.loads(a.get('data-image-info', '{}')).get('imageData', {})
             if info.get('uri'):
@@ -64,7 +71,9 @@ class Conv(HTMLParser):
             return
         if tag == 'br': return
         if tag in KEEP:
-            if tag == 'a':
+            if tag == 'ul' and a.get('data-hook') == 'gallery-grid':
+                self.out.append('<ul class="gallery">')
+            elif tag == 'a':
                 self.out.append(f'<a href="{H.escape(a.get("href", ""))}" target="_blank" rel="noopener">')
             else:
                 self.out.append(f'<{tag}>')
