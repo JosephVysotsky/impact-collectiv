@@ -9,7 +9,7 @@ const subsections = [
     useH3: true,
     body: [
       "We support people from underserved communities working hard to improve their lives—farmers, shopkeepers, artisans, refugees, students, single moms, and more. These are individuals who often lack access to traditional banks or cannot afford the high interest rates. Each loan supports them to build better lives and independence.",
-      "For many borrowers, even a small amount of capital can make a meaningful difference—buying seeds for the next planting season, purchasing inventory for a small shop, investing in tools for a trade, or paying for education. These loans are not charity; they are opportunities. By providing access to fair and affordable financing, we help hardworking individuals grow their livelihoods, support their families, and strengthen their communities over time."
+      "For many borrowers, even a small amount of capital can make a meaningful difference—buying seeds for the next planting season, purchasing inventory for a small shop, investing in tools for a trade, or paying for education. These loans are not charity; they are opportunities. By providing access to fair and affordable financing, we help hardworking individuals grow their livelihoods, support their families, and strengthen their communities over time. Read Amara's story here"
     ],
     imageLeft: true,
   },
@@ -83,10 +83,10 @@ const subsections = [
         <img
           src={sub.image}
           alt={sub.title}
-          class="animate-on-scroll object-cover flex-shrink-0"
+          class="borrower-img animate-on-scroll object-cover flex-shrink-0"
           style={`width: ${Math.min(sub.imageWidth, 733)}px; max-width: 100%; height: auto; object-position: center;`}
         />
-        <div class="animate-on-scroll">
+        <div class="min-w-0 animate-on-scroll">
           {sub.useH3 ? (
             <h3 style="font-family: var(--font-primary); font-size: 18px; font-weight: 400; line-height: 27px; letter-spacing: -0.18px; color: #000000; margin-bottom: 12px;">
               {sub.title}
@@ -106,3 +106,12 @@ const subsections = [
     </section>
   ))}
 </div>
+
+<style>
+  /* Tablet: let the photo give way so the text column keeps at least ~290px */
+  @media (min-width: 768px) {
+    .borrower-img {
+      max-width: calc(100% - 320px) !important;
+    }
+  }
+</style>

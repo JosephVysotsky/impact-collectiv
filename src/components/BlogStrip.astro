@@ -5,8 +5,8 @@ const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<section id="blog" class="w-full" style="background-color: var(--color-bg-white);">
-  <div class="max-w-[var(--content-max-width)] mx-auto px-4 pt-2 pb-12">
+<section id="blog" class="w-full" style="background-color: var(--color-bg-white); min-height: 686px;">
+  <div class="max-w-[var(--content-max-width)] mx-auto px-4 pb-12" style="padding-top: 6px;">
     <h2 class="text-center mb-10 animate-on-scroll" style="font-family: var(--font-primary); font-size: 32px; font-weight: 400; line-height: 45px; letter-spacing: -0.32px; font-style: italic; color: var(--color-text-link);">
       Catch us in Action
     </h2>
